@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Terms of Service — AURION Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:         #0b0d11;
+      --surface:    #11141a;
+      --surface-2:  #181c24;
+      --border:     #222731;
+      --border-2:   #2d3340;
+      --accent:     #5b8cf7;
+      --accent-dim: #2a3d6b;
+      --accent-glow:rgba(91,140,247,0.18);
+      --gold:       #c9a84c;
+      --gold-dim:   rgba(201,168,76,0.12);
+      --text:       #e2e6f0;
+      --text-muted: #7a8499;
+      --text-faint: #3d4558;
+      --danger:     #e05a5a;
+      --success:    #4ecb8d;
+      --radius:     10px;
+      --radius-lg:  16px;
+      --mono:       'IBM Plex Mono', monospace;
+      --display:    'Syne', sans-serif;
+      --body:       'Lora', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(91,140,247,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,13,17,0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--accent);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px var(--accent-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-dim), transparent);
+    }
+
+    .logo-inner {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-text {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-2);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    .badge.live {
+      border-color: var(--success);
+      color: var(--success);
+      background: rgba(78,203,141,0.06);
+    }
+
+    /* ── Sidebar ── */
+    aside {
+      grid-row: 2;
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 36px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-2) transparent;
+    }
+
+    .nav-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 0 24px 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .nav-section { margin-bottom: 2px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 24px;
+      font-family: var(--display);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+      border-left: 2px solid transparent;
+      line-height: 1.4;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .nav-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-faint);
+      min-width: 18px;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 24px;
+    }
+
+    /* ── Main content ── */
+    main {
+      grid-row: 2;
+      padding: 64px 72px 96px;
+      max-width: 860px;
+    }
+
+    /* ── Document header ── */
+    .doc-header {
+      margin-bottom: 64px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .doc-title {
+      font-family: var(--display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .doc-title span {
+      color: var(--accent);
+    }
+
+    .doc-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 600px;
+      font-style: italic;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── Alert banner ── */
+    .alert {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 56px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .alert-icon {
+      font-size: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .alert-body { flex: 1; }
+
+    .alert-title {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .alert-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 72px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.10s; }
+    .section:nth-child(3) { animation-delay: 0.15s; }
+    .section:nth-child(4) { animation-delay: 0.20s; }
+    .section:nth-child(5) { animation-delay: 0.25s; }
+    .section:nth-child(6) { animation-delay: 0.30s; }
+    .section:nth-child(7) { animation-delay: 0.35s; }
+    .section:nth-child(8) { animation-delay: 0.40s; }
+    .section:nth-child(9) { animation-delay: 0.45s; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border: 1px solid var(--border-2);
+      border-radius: 4px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 32px 0 12px;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* ── Lists ── */
+    ul, ol {
+      margin: 14px 0 20px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    ul li, ol li {
+      font-size: 15px;
+      color: var(--text-muted);
+      padding: 8px 0 8px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      line-height: 1.7;
+    }
+
+    ul li:last-child, ol li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+      top: 10px;
+    }
+
+    ol { counter-reset: tos-list; }
+    ol li { counter-increment: tos-list; }
+    ol li::before {
+      content: counter(tos-list, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      top: 10px;
+    }
+
+    /* ── Cards / callout boxes ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--border-2); }
+
+    .card-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── Prohibited block ── */
+    .prohibited-list li::before {
+      content: '✕';
+      color: var(--danger);
+    }
+
+    .permitted-list li::before {
+      content: '✓';
+      color: var(--success);
+    }
+
+    /* ── Callout ── */
+    .callout {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 28px 0;
+      background: var(--surface);
+    }
+
+    .callout.warning {
+      border-color: rgba(224,90,90,0.4);
+      background: rgba(224,90,90,0.04);
+    }
+
+    .callout.info {
+      border-color: var(--accent-dim);
+      background: var(--accent-glow);
+    }
+
+    .callout.note {
+      border-color: rgba(201,168,76,0.3);
+      background: var(--gold-dim);
+    }
+
+    .callout-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .callout.warning .callout-head { color: var(--danger); }
+    .callout.info    .callout-head { color: var(--accent); }
+    .callout.note    .callout-head { color: var(--gold); }
+
+    .callout p {
+      font-size: 13.5px;
+      margin-bottom: 0;
+    }
+
+    /* ── Table ── */
+    .tos-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 13.5px;
+    }
+
+    .tos-table th {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .tos-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .tos-table tr:last-child td { border-bottom: none; }
+    .tos-table tr:hover td { background: rgba(255,255,255,0.01); }
+
+    .tos-table td:first-child {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--surface);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footer-brand span { color: var(--accent); }
+
+    .footer-right {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      text-align: right;
+    }
+
+    /* ── Scroll progress ── */
+    #progress-bar {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .page-wrap {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: none;
+      }
+      main {
+        padding: 40px 28px 72px;
+        max-width: 100%;
+      }
+      header {
+        padding: 0 24px;
+      }
+      footer {
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<div class="page-wrap">
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-mark"><div class="logo-inner"></div></div>
+      <span class="logo-text">AURION <span>Core</span></span>
+    </a>
+    <div class="header-meta">
+      <span class="badge">Legal</span>
+      <span class="badge live">● In Effect</span>
+    </div>
+  </header>
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside id="sidebar">
+    <div class="nav-label">Table of Contents</div>
+
+    <nav>
+      <div class="nav-section">
+        <a href="#introduction"     class="nav-link active"><span class="nav-num">01</span> Introduction</a>
+        <a href="#acceptance"       class="nav-link"><span class="nav-num">02</span> Acceptance of Terms</a>
+        <a href="#eligibility"      class="nav-link"><span class="nav-num">03</span> Eligibility</a>
+        <a href="#responsibilities" class="nav-link"><span class="nav-num">04</span> User Responsibilities</a>
+        <a href="#acceptable-use"   class="nav-link"><span class="nav-num">05</span> Acceptable Use</a>
+        <a href="#prohibited"       class="nav-link"><span class="nav-num">06</span> Prohibited Conduct</a>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <a href="#data-privacy"     class="nav-link"><span class="nav-num">07</span> Data &amp; Privacy</a>
+        <a href="#intellectual"     class="nav-link"><span class="nav-num">08</span> Intellectual Property</a>
+        <a href="#disclaimers"      class="nav-link"><span class="nav-num">09</span> Disclaimers</a>
+        <a href="#liability"        class="nav-link"><span class="nav-num">10</span> Limitation of Liability</a>
+        <a href="#enforcement"      class="nav-link"><span class="nav-num">11</span> Enforcement</a>
+        <a href="#termination"      class="nav-link"><span class="nav-num">12</span> Termination</a>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <a href="#availability"     class="nav-link"><span class="nav-num">13</span> Service Availability</a>
+        <a href="#updates"          class="nav-link"><span class="nav-num">14</span> Updates &amp; Changes</a>
+        <a href="#indemnification"  class="nav-link"><span class="nav-num">15</span> Indemnification</a>
+        <a href="#governing-law"    class="nav-link"><span class="nav-num">16</span> Governing Law</a>
+        <a href="#contact"          class="nav-link"><span class="nav-num">17</span> Contact</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main id="main-content">
+
+    <!-- Document header -->
+    <div class="doc-header">
+      <div class="doc-eyebrow">Legal Document</div>
+      <h1 class="doc-title">Terms of <span>Service</span></h1>
+      <p class="doc-subtitle">
+        These Terms govern your access to and use of AURION Core and all associated services, features, and integrations. Please read them carefully before using the application.
+      </p>
+      <div class="doc-meta">
+        <div class="meta-item"><div class="meta-dot"></div> Version 1.0</div>
+        <div class="meta-item"><div class="meta-dot"></div> Effective: May 6, 2025</div>
+        <div class="meta-item"><div class="meta-dot"></div> Last Revised: May 6, 2025</div>
+      </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-body">
+        <div class="alert-title">Important Notice</div>
+        <div class="alert-text">By accessing or using AURION Core in any capacity — including via Discord integration, API, or any affiliated interface — you acknowledge that you have read, understood, and agree to be legally bound by these Terms of Service in their entirety. If you do not agree, you must immediately discontinue use of the Service.</div>
+      </div>
+    </div>
+
+    <!-- § 1 Introduction -->
+    <div class="section" id="introduction">
+      <div class="section-header">
+        <span class="section-num">§ 01</span>
+        <h2>Introduction</h2>
+      </div>
+      <p>
+        Welcome to <strong>AURION Core</strong> ("the Service," "the Application," "we," "us," or "our"). AURION Core is a feature-rich Discord application designed to provide server management, automation, moderation assistance, utility tooling, and related functionality to Discord communities and their members.
+      </p>
+      <p>
+        These Terms of Service ("Terms," "Agreement") constitute a legally binding agreement between you ("User," "you," "your") and the developer(s) of AURION Core regarding your use of the Service. These Terms apply to all users of the Service, including server administrators who invite the bot, individual Discord members who interact with it, and any third parties who engage with the Service indirectly.
+      </p>
+      <p>
+        AURION Core operates as a third-party application on Discord's platform. By using the Service, you also agree to comply with <strong>Discord's Terms of Service</strong> and <strong>Community Guidelines</strong>, which are incorporated herein by reference. In the event of any conflict, Discord's Terms shall take precedence where applicable to platform-level obligations.
+      </p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Who We Are</div>
+          <div class="card-body">An independent development team building tools for Discord communities.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <div class="card-title">What This Covers</div>
+          <div class="card-body">All features, commands, integrations, and interactions provided by AURION Core.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <div class="card-title">Your Agreement</div>
+          <div class="card-body">Using the Service constitutes acceptance of these Terms in full, without reservation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- § 2 Acceptance -->
+    <div class="section" id="acceptance">
+      <div class="section-header">
+        <span class="section-num">§ 02</span>
+        <h2>Acceptance of Terms</h2>
+      </div>
+      <p>
+        Your use of AURION Core constitutes your full and unconditional acceptance of these Terms. This acceptance is effective from the earliest moment you interact with the Service — including, but not limited to, inviting the bot to a server, issuing commands, configuring settings, or receiving data from the Service.
+      </p>
+      <p>
+        If you are using the Service on behalf of an organization, community, or other legal entity, you represent and warrant that you have the authority to bind that entity to these Terms. In such cases, "you" refers to both the individual user and the entity they represent.
+      </p>
+      <div class="callout info">
+        <div class="callout-head">ℹ Implicit Acceptance</div>
+        <p>No formal sign-up or explicit acknowledgment is required for these Terms to apply. Any interaction with the Service constitutes binding acceptance.</p>
+      </div>
+    </div>
+
+    <!-- § 3 Eligibility -->
+    <div class="section" id="eligibility">
+      <div class="section-header">
+        <span class="section-num">§ 03</span>
+        <h2>Eligibility</h2>
+      </div>
+      <p>
+        To use AURION Core, you must meet the following eligibility requirements:
+      </p>
+      <ul>
+        <li>You must be at least <strong>13 years of age</strong>, or the minimum age required in your jurisdiction to use Discord, whichever is greater.</li>
+        <li>You must possess a valid, active <strong>Discord account</strong> in good standing that complies with Discord's own Terms of Service.</li>
+        <li>You must not be prohibited from using the Service under applicable laws or regulations, including sanctions, export controls, or other legal restrictions in your jurisdiction.</li>
+        <li>You must not have been previously banned, suspended, or removed from the Service by its developers for violations of these Terms.</li>
+        <li>Server administrators who invite the bot bear responsibility for ensuring all members in their servers meet eligibility requirements and acknowledge these Terms.</li>
+      </ul>
+      <p>
+        We reserve the right to verify eligibility at any time and to suspend or terminate access for users who do not meet these criteria, without prior notice.
+      </p>
+    </div>
+
+    <!-- § 4 User Responsibilities -->
+    <div class="section" id="responsibilities">
+      <div class="section-header">
+        <span class="section-num">§ 04</span>
+        <h2>User Responsibilities</h2>
+      </div>
+      <p>
+        Users of AURION Core bear personal responsibility for their conduct, their use of the Service's features, and any consequences arising from such use. By using the Service, you agree to the following obligations:
+      </p>
+
+      <h3>Account &amp; Identity</h3>
+      <ul>
+        <li>You are solely responsible for all actions performed through your Discord account in connection with the Service.</li>
+        <li>You may not impersonate any person, entity, or the AURION Core team, or misrepresent your affiliation with any individual or organization.</li>
+        <li>You must not allow unauthorized access to your account or use another user's account to interact with the Service.</li>
+      </ul>
+
+      <h3>Server Administration</h3>
+      <ul>
+        <li>Server administrators who invite AURION Core are responsible for configuring the bot appropriately and ensuring its use complies with these Terms within their community.</li>
+        <li>Administrators must not grant the bot excessive permissions beyond what is required for its intended functionality.</li>
+        <li>Administrators are responsible for communicating relevant policies to their community members regarding the bot's presence and data handling.</li>
+      </ul>
+
+      <h3>General Conduct</h3>
+      <ul>
+        <li>You must use the Service in good faith and in accordance with its intended purpose.</li>
+        <li>You must not facilitate or encourage others to violate these Terms.</li>
+        <li>You are responsible for all content you provide, submit, or generate through interactions with the Service.</li>
+      </ul>
+    </div>
+
+    <!-- § 5 Acceptable Use -->
+    <div class="section" id="acceptable-use">
+      <div class="section-header">
+        <span class="section-num">§ 05</span>
+        <h2>Acceptable Use</h2>
+      </div>
+      <p>
+        AURION Core is provided to enhance Discord server experiences. The following uses are considered acceptable and aligned with the intended purpose of the Service:
+      </p>
+      <ul class="permitted-list">
+        <li>Using provided commands and features to manage, moderate, or enhance your Discord server in a lawful, community-positive manner.</li>
+        <li>Configuring automation, logging, or utility features for server administration purposes.</li>
+        <li>Using the Service to implement fair, transparent moderation practices within your community.</li>
+        <li>Integrating the Service with other compliant, legitimate tools in accordance with supported functionality.</li>
+        <li>Providing feedback, bug reports, or feature requests through official channels.</li>
+        <li>Using data outputs generated by the Service for your own server management activities.</li>
+      </ul>
+      <p>
+        Any use that falls outside these boundaries — or that is not explicitly authorized by these Terms or the developers — is presumed to be unauthorized and may result in enforcement action.
+      </p>
+    </div>
+
+    <!-- § 6 Prohibited Conduct -->
+    <div class="section" id="prohibited">
+      <div class="section-header">
+        <span class="section-num">§ 06</span>
+        <h2>Prohibited Conduct</h2>
+      </div>
+      <p>
+        The following actions are strictly prohibited when using AURION Core. Violations may result in immediate suspension, permanent ban, or referral to Discord Trust &amp; Safety or relevant authorities.
+      </p>
+
+      <h3>Technical Abuse</h3>
+      <ul class="prohibited-list">
+        <li>Attempting to reverse-engineer, decompile, disassemble, or otherwise derive the source code of the Service.</li>
+        <li>Interfering with, disrupting, or attempting to gain unauthorized access to the Service's infrastructure, commands, or backend systems.</li>
+        <li>Using automated scripts, bots, or macros to spam commands, exploit rate limits, or otherwise abuse the Service's resources.</li>
+        <li>Introducing malware, exploits, or any malicious code through interactions with the Service.</li>
+        <li>Circumventing, bypassing, or attempting to disable any security measures, access controls, or rate limiting built into the Service.</li>
+        <li>Probing or testing Service vulnerabilities without prior written authorization from the development team.</li>
+      </ul>
+
+      <h3>Content &amp; Behavior</h3>
+      <ul class="prohibited-list">
+        <li>Using the Service to generate, distribute, or facilitate the spread of hate speech, harassment, threats, or content targeting individuals based on protected characteristics.</li>
+        <li>Using the Service to coordinate, facilitate, or promote illegal activity of any kind.</li>
+        <li>Using the Service to distribute spam, unsolicited advertising, phishing attempts, or fraudulent content.</li>
+        <li>Deliberately triggering commands or features with the intent to harm, harass, or disadvantage other users.</li>
+        <li>Using the Service to distribute or expose personal information of others without their consent (doxxing).</li>
+      </ul>
+
+      <h3>Commercial &amp; Operational Abuse</h3>
+      <ul class="prohibited-list">
+        <li>Reselling, sublicensing, or commercially redistributing access to AURION Core or any of its features without explicit written consent.</li>
+        <li>Creating derivative products or services that misrepresent their relationship to AURION Core.</li>
+        <li>Using the Service in any way that places unreasonable or disproportionate load on its infrastructure.</li>
+      </ul>
+
+      <div class="callout warning">
+        <div class="callout-head">⚠ Zero-Tolerance Policy</div>
+        <p>Certain violations — including abuse targeting minors, coordinated infrastructure attacks, and deliberate harassment campaigns — are subject to immediate and permanent action with no opportunity for appeal.</p>
+      </div>
+    </div>
+
+    <!-- § 7 Data & Privacy -->
+    <div class="section" id="data-privacy">
+      <div class="section-header">
+        <span class="section-num">§ 07</span>
+        <h2>Data &amp; Privacy</h2>
+      </div>
+      <p>
+        AURION Core collects and processes certain data as necessary to provide its functionality. This section provides a high-level overview of our data practices. A more detailed <strong>Privacy Policy</strong> is available separately and governs all data processing activities.
+      </p>
+
+      <h3>Data We May Collect</h3>
+      <table class="tos-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Purpose</th>
+            <th>Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Discord User IDs</td>
+            <td>Core functionality, command processing, moderation records</td>
+            <td>Duration of Service use + 30 days</td>
+          </tr>
+          <tr>
+            <td>Server (Guild) IDs</td>
+            <td>Configuration storage, server-specific settings</td>
+            <td>Duration of bot presence in server</td>
+          </tr>
+          <tr>
+            <td>Command Interaction Data</td>
+            <td>Logging, analytics, abuse detection</td>
+            <td>Up to 90 days</td>
+          </tr>
+          <tr>
+            <td>Configuration Data</td>
+            <td>Persisting user/server preferences and settings</td>
+            <td>Indefinite until deletion requested</td>
+          </tr>
+          <tr>
+            <td>Moderation Logs</td>
+            <td>Server audit trails, enforcement history</td>
+            <td>Server-configurable</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Data Handling Principles</h3>
+      <ul>
+        <li><strong>Minimization:</strong> We collect only data necessary for the Service to function as intended.</li>
+        <li><strong>Security:</strong> Data is stored with appropriate technical safeguards to prevent unauthorized access.</li>
+        <li><strong>No Sale:</strong> We do not sell, trade, or rent user data to third parties for commercial purposes.</li>
+        <li><strong>Transparency:</strong> Users may request information about what data is held about them through our official support channels.</li>
+        <li><strong>Deletion:</strong> Users and server administrators may request deletion of their associated data. Requests are processed within 30 days.</li>
+      </ul>
+
+      <div class="callout note">
+        <div class="callout-head">🔐 Data Requests</div>
+        <p>To request data access, correction, or deletion, please contact the development team via the official support server or contact information provided in Section 17.</p>
+      </div>
+    </div>
+
+    <!-- § 8 Intellectual Property -->
+    <div class="section" id="intellectual">
+      <div class="section-header">
+        <span class="section-num">§ 08</span>
+        <h2>Intellectual Property</h2>
+      </div>
+      <p>
+        All intellectual property rights in and to AURION Core — including but not limited to its source code, architecture, branding, commands, visual design, documentation, and unique features — are and shall remain the exclusive property of the AURION Core development team.
+      </p>
+      <ul>
+        <li>Nothing in these Terms grants you any ownership interest in the Service or any of its components.</li>
+        <li>The name "AURION Core," associated logos, and branding elements are proprietary and may not be used without express written permission.</li>
+        <li>You are granted a limited, non-exclusive, non-transferable, revocable license to use the Service solely for its intended purpose in accordance with these Terms.</li>
+        <li>Any feedback, suggestions, or ideas you provide regarding the Service may be used by the development team at their discretion, without obligation or compensation to you.</li>
+        <li>User-generated content processed by the Service remains your property; however, you grant us a limited license to process that content as necessary to provide the Service's functionality.</li>
+      </ul>
+    </div>
+
+    <!-- § 9 Disclaimers -->
+    <div class="section" id="disclaimers">
+      <div class="section-header">
+        <span class="section-num">§ 09</span>
+        <h2>Disclaimers</h2>
+      </div>
+      <p>
+        AURION Core is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis, without warranties of any kind, either express or implied, to the fullest extent permitted by applicable law.
+      </p>
+      <ul>
+        <li>We make no warranty that the Service will be uninterrupted, error-free, secure, or free of bugs, viruses, or other harmful components.</li>
+        <li>We do not warrant that the Service will meet your specific requirements or expectations.</li>
+        <li>We expressly disclaim all implied warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</li>
+        <li>We are not responsible for any consequences arising from the use or misuse of features, commands, or outputs generated by the Service.</li>
+        <li>Third-party services, integrations, or platforms used in conjunction with AURION Core operate under their own terms and are not within our control or responsibility.</li>
+        <li>We do not guarantee compatibility with all Discord server configurations, permission setups, or third-party bot interactions.</li>
+      </ul>
+      <div class="callout warning">
+        <div class="callout-head">⚠ Platform Dependency</div>
+        <p>AURION Core operates on Discord's platform infrastructure. Any disruptions, policy changes, or technical issues originating from Discord are outside our control and do not constitute a breach of these Terms on our part.</p>
+      </div>
+    </div>
+
+    <!-- § 10 Limitation of Liability -->
+    <div class="section" id="liability">
+      <div class="section-header">
+        <span class="section-num">§ 10</span>
+        <h2>Limitation of Liability</h2>
+      </div>
+      <p>
+        To the maximum extent permitted by applicable law, the AURION Core development team shall not be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages arising out of or related to your use of, or inability to use, the Service.
+      </p>
+      <p>
+        This includes, without limitation:
+      </p>
+      <ul>
+        <li>Loss of data, revenues, profits, or business opportunities.</li>
+        <li>Damage to reputation, goodwill, or community standing.</li>
+        <li>Unauthorized access to or alteration of your Discord server or data.</li>
+        <li>Actions taken by third parties in connection with the Service.</li>
+        <li>Service interruptions, outages, or degraded performance.</li>
+        <li>Any harm resulting from reliance on outputs, logs, or information generated by the Service.</li>
+      </ul>
+      <p>
+        Where applicable law does not permit the complete exclusion of liability, our total aggregate liability shall be limited to the amount you paid for access to the Service in the twelve (12) months preceding the claim — or, where the Service is provided free of charge, to the maximum extent permitted by law.
+      </p>
+    </div>
+
+    <!-- § 11 Enforcement -->
+    <div class="section" id="enforcement">
+      <div class="section-header">
+        <span class="section-num">§ 11</span>
+        <h2>Enforcement &amp; Violations</h2>
+      </div>
+      <p>
+        We take violations of these Terms seriously and reserve the right to take enforcement action at our sole discretion. Enforcement actions may include, but are not limited to:
+      </p>
+      <ol>
+        <li><strong>Warning:</strong> A formal notice issued to the violating user or server administrator detailing the infraction and expected corrective action.</li>
+        <li><strong>Temporary Suspension:</strong> Restriction of access to the Service for a defined period, proportional to the severity of the violation.</li>
+        <li><strong>Feature Restriction:</strong> Disabling specific commands, features, or capabilities while maintaining general Service access.</li>
+        <li><strong>Permanent Ban:</strong> Irreversible removal of access to the Service for the user, account, or server in question.</li>
+        <li><strong>Reporting:</strong> Referral of the violation to Discord Trust &amp; Safety, law enforcement, or other appropriate authorities where legally warranted.</li>
+      </ol>
+      <p>
+        Enforcement decisions are made at our discretion and are not subject to appeal in cases involving zero-tolerance violations. For other enforcement actions, users may submit a dispute through official support channels. We are not obligated to provide detailed justifications for enforcement decisions.
+      </p>
+      <div class="callout info">
+        <div class="callout-head">ℹ Reporting Abuse</div>
+        <p>If you witness abuse of the Service or violations of these Terms, please report them through the official AURION Core support server. Verified good-faith reports are taken seriously and acted upon promptly.</p>
+      </div>
+    </div>
+
+    <!-- § 12 Termination -->
+    <div class="section" id="termination">
+      <div class="section-header">
+        <span class="section-num">§ 12</span>
+        <h2>Termination</h2>
+      </div>
+      <p>
+        Either party may terminate this Agreement at any time. The terms governing termination are as follows:
+      </p>
+
+      <h3>Termination by You</h3>
+      <ul>
+        <li>You may discontinue use of the Service at any time by removing the bot from your server or ceasing all interactions with it.</li>
+        <li>Upon removal, you may request deletion of associated data through official channels as described in Section 7.</li>
+        <li>Termination by you does not entitle you to any refund or compensation, unless required by applicable law.</li>
+      </ul>
+
+      <h3>Termination by Us</h3>
+      <ul>
+        <li>We reserve the right to terminate or restrict your access to the Service at any time, with or without notice, for any reason including violation of these Terms, suspected abuse, or operational necessity.</li>
+        <li>We may discontinue the Service entirely, temporarily or permanently, at our discretion.</li>
+        <li>Users will be notified of planned service discontinuation via official channels where reasonably practicable, with a minimum notice period of 14 days where possible.</li>
+      </ul>
+
+      <h3>Effect of Termination</h3>
+      <ul>
+        <li>Upon termination, your license to use the Service is immediately revoked.</li>
+        <li>Sections of these Terms that by their nature should survive termination — including Disclaimers, Limitation of Liability, Intellectual Property, and Governing Law — shall remain in full effect.</li>
+        <li>Data retention and deletion post-termination is governed by our Privacy Policy.</li>
+      </ul>
+    </div>
+
+    <!-- § 13 Availability -->
+    <div class="section" id="availability">
+      <div class="section-header">
+        <span class="section-num">§ 13</span>
+        <h2>Service Availability</h2>
+      </div>
+      <p>
+        AURION Core is provided on a best-effort basis. We do not guarantee continuous, uninterrupted, or error-free operation of the Service. The following conditions apply to service availability:
+      </p>
+      <ul>
+        <li>Scheduled maintenance may be performed with advance notice provided through official channels where practicable.</li>
+        <li>Emergency maintenance may be performed without prior notice to address critical issues or security vulnerabilities.</li>
+        <li>Service availability is dependent on Discord's platform infrastructure, and outages originating from Discord are outside our control.</li>
+        <li>We do not offer Service Level Agreements (SLAs) or uptime guarantees unless explicitly stated in a separate written agreement.</li>
+        <li>We reserve the right to limit, throttle, or restrict access to protect the integrity and performance of the Service for all users.</li>
+        <li>Feature availability may vary by server configuration, bot permissions, and regional restrictions.</li>
+      </ul>
+    </div>
+
+    <!-- § 14 Updates -->
+    <div class="section" id="updates">
+      <div class="section-header">
+        <span class="section-num">§ 14</span>
+        <h2>Updates &amp; Changes to Terms</h2>
+      </div>
+      <p>
+        We reserve the right to modify, update, or revise these Terms at any time. Our policy for communicating changes is as follows:
+      </p>
+      <ul>
+        <li><strong>Material changes</strong> — those that substantially affect your rights or obligations — will be communicated via the official AURION Core support server and/or the GitHub Pages documentation site with a minimum of 7 days' advance notice where practicable.</li>
+        <li><strong>Non-material changes</strong> — such as corrections, clarifications, or formatting updates — may be made without prior notice.</li>
+        <li>The "Last Revised" date at the top of this document will be updated to reflect all changes.</li>
+        <li>Continued use of the Service following the effective date of any revision constitutes your acceptance of the updated Terms.</li>
+        <li>It is your responsibility to review these Terms periodically. We recommend checking the documentation site regularly for updates.</li>
+      </ul>
+      <p>
+        Similarly, the features, functionality, and nature of the Service may be updated, extended, reduced, or changed at any time without obligation to notify users in advance, unless such changes materially impact user data or security.
+      </p>
+    </div>
+
+    <!-- § 15 Indemnification -->
+    <div class="section" id="indemnification">
+      <div class="section-header">
+        <span class="section-num">§ 15</span>
+        <h2>Indemnification</h2>
+      </div>
+      <p>
+        You agree to defend, indemnify, and hold harmless the AURION Core development team, its contributors, affiliates, and any authorized agents from and against any and all claims, damages, obligations, losses, liabilities, costs, and expenses (including reasonable legal fees) arising from:
+      </p>
+      <ul>
+        <li>Your use of, or inability to use, the Service.</li>
+        <li>Your violation of any provision of these Terms.</li>
+        <li>Your violation of any applicable law, regulation, or third-party right, including Discord's Terms of Service.</li>
+        <li>Any content, data, or actions submitted or performed through your account or server in connection with the Service.</li>
+        <li>Any claims by third parties arising from your configuration or misuse of the Service within your Discord server.</li>
+      </ul>
+      <p>
+        This indemnification obligation survives the termination of your use of the Service and the termination of these Terms.
+      </p>
+    </div>
+
+    <!-- § 16 Governing Law -->
+    <div class="section" id="governing-law">
+      <div class="section-header">
+        <span class="section-num">§ 16</span>
+        <h2>Governing Law &amp; Dispute Resolution</h2>
+      </div>
+      <p>
+        These Terms shall be governed by and construed in accordance with applicable law. In the event of any dispute, controversy, or claim arising out of or relating to these Terms or the Service, the following process applies:
+      </p>
+
+      <h3>Informal Resolution</h3>
+      <p>
+        Before initiating any formal dispute process, you agree to first contact the AURION Core development team in good faith to attempt to resolve the matter informally. Most issues can and should be resolved through direct communication.
+      </p>
+
+      <h3>Binding Arbitration</h3>
+      <p>
+        If informal resolution fails, disputes shall be resolved through binding arbitration rather than in court, except where prohibited by applicable law. You waive any right to participate in class action lawsuits or class-wide arbitration.
+      </p>
+
+      <h3>Exceptions</h3>
+      <p>
+        Either party may seek injunctive or other equitable relief in a court of competent jurisdiction to prevent irreparable harm, including but not limited to violations of intellectual property rights or unauthorized access to systems.
+      </p>
+
+      <div class="callout note">
+        <div class="callout-head">📍 Jurisdiction Note</div>
+        <p>As a globally available service, these Terms are interpreted in a jurisdiction-neutral manner to the greatest extent possible. Users are responsible for compliance with local laws applicable to their use of the Service.</p>
+      </div>
+    </div>
+
+    <!-- § 17 Contact -->
+    <div class="section" id="contact">
+      <div class="section-header">
+        <span class="section-num">§ 17</span>
+        <h2>Contact &amp; Support</h2>
+      </div>
+      <p>
+        If you have any questions, concerns, or requests regarding these Terms of Service, your data, enforcement actions, or the Service in general, please reach out through the following official channels:
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <div class="card-title">Support Server</div>
+          <div class="card-body">The official AURION Core Discord support server is the primary channel for all inquiries and reports.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <div class="card-title">GitHub</div>
+          <div class="card-body">Documentation updates, legal notices, and non-sensitive inquiries may be submitted via the official repository.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📬</div>
+          <div class="card-title">Data Requests</div>
+          <div class="card-body">Data access, correction, and deletion requests must be submitted through the official support server with your Discord User ID.</div>
+        </div>
+      </div>
+      <p style="margin-top: 24px;">
+        We are committed to responding to all legitimate inquiries in a timely and professional manner. Response times may vary depending on inquiry volume, but we aim to acknowledge all requests within <strong>72 hours</strong> and resolve them within <strong>14 business days</strong>.
+      </p>
+      <div class="callout info">
+        <div class="callout-head">ℹ Legal Notices</div>
+        <p>Formal legal notices must be submitted in writing through the official support server or repository. Notices submitted through informal channels (e.g., direct Discord messages) may not be considered legally valid.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-left">
+      <div class="logo-mark" style="width:24px;height:24px;"><div class="logo-inner" style="width:9px;height:9px;"></div></div>
+      <div class="footer-brand">AURION <span>Core</span></div>
+      <span class="badge">ToS v1.0</span>
+    </div>
+    <div class="footer-right">
+      © 2025 AURION Core Development Team<br>
+      Effective: May 6, 2025 · Last Revised: May 6, 2025
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ── Scroll progress bar ──
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // ── Active nav highlight ──
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.section');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
